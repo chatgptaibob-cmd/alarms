@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Alarm & Presentations</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="page-layout">
+
+    <!-- LEFT: main app -->
+    <div class="app-panel">
+      <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab('alarms',event)">⏰ Alarms</button>
+        <button class="tab-btn" onclick="switchTab('presentations',event)">📊 Presentations</button>
+      </div>
+
+      <!-- ALARMS TAB -->
+      <div id="alarms" class="tab-content active">
+        <h2>Set an Alarm</h2>
+        <div class="form-box card3d">
+          <label>Label</label>
+          <input type="text" id="alarm-label" placeholder="e.g. Wake up" />
+          <label>Date</label>
+          <input type="date" id="alarm-date" />
+          <label>Time</label>
+          <input type="time" id="alarm-time" />
+          <button onclick="addAlarm()">Add Alarm</button>
+        </div>
+        <h3>Upcoming Alarms</h3>
+        <ul id="alarm-list"></ul>
+      </div>
+
+      <!-- PRESENTATIONS TAB -->
+      <div id="presentations" class="tab-content">
+        <h2>Create a Presentation</h2>
+        <div class="form-box card3d">
+          <label>Title</label>
+          <input type="text" id="pres-title" placeholder="Presentation title" />
+          <label>Notes / Content</label>
+          <textarea id="pres-notes" rows="4" placeholder="Write your presentation notes..."></textarea>
+          <label>Presentation Date (alarm will fire at this time)</label>
+          <input type="date" id="pres-date" />
+          <label>Presentation Time</label>
+          <input type="time" id="pres-time" />
+          <button onclick="addPresentation()">Save Presentation</button>
+        </div>
+        <h3>My Presentations</h3>
+        <ul id="pres-list"></ul>
+      </div>
+    </div>
+
+    <!-- RIGHT: 3D robot -->
+    <div class="robot-panel">
+      <canvas id="robot-canvas"></canvas>
+      <p class="robot-label">Your Assistant</p>
+    </div>
+
+  </div>
+
+  <!-- ALARM OVERLAY -->
+  <div id="alarm-overlay" class="hidden">
+    <div class="alarm-box">
+      <h1>🔔 ALARM!</h1>
+      <p id="alarm-overlay-label"></p>
+      <button onclick="dismissAlarm()">STOP THE NOISE</button>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
